@@ -1,3 +1,5 @@
+package com.nyx.model;
+
 public class User {
     private int id;
     private String name;
@@ -41,5 +43,10 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + role + ")";
     }
 }

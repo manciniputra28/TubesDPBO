@@ -1,3 +1,5 @@
+package com.nyx.model;
+
 public class ServerInstance {
     private int id;
     private String instanceName;
@@ -15,6 +17,16 @@ public class ServerInstance {
         this.owner = owner;
         this.hostingNode = hostingNode;
         this.status = "active";
+    }
+
+    public ServerInstance(int id, String instanceName, int ramAllocatedMb, int cpuAllocatedCores, String status, User owner, Node hostingNode) {
+        this.id = id;
+        this.instanceName = instanceName;
+        this.ramAllocatedMb = ramAllocatedMb;
+        this.cpuAllocatedCores = cpuAllocatedCores;
+        this.status = status;
+        this.owner = owner;
+        this.hostingNode = hostingNode;
     }
 
     public void suspendIfOverdue(boolean isOverdue) {

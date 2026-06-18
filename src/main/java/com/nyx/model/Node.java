@@ -1,3 +1,5 @@
+package com.nyx.model;
+
 public class Node {
     private int id;
     private String nodeName;
@@ -13,6 +15,15 @@ public class Node {
         this.totalCpuCores = totalCpuCores;
         this.usedRamMb = 0;
         this.usedCpuCores = 0;
+    }
+
+    public Node(int id, String nodeName, int totalRamMb, int totalCpuCores, int usedRamMb, int usedCpuCores) {
+        this.id = id;
+        this.nodeName = nodeName;
+        this.totalRamMb = totalRamMb;
+        this.totalCpuCores = totalCpuCores;
+        this.usedRamMb = usedRamMb;
+        this.usedCpuCores = usedCpuCores;
     }
 
     public boolean checkCapacity(int ram, int cpu) {
@@ -88,5 +99,10 @@ public class Node {
 
     public void setUsedCpuCores(int usedCpuCores) {
         this.usedCpuCores = usedCpuCores;
+    }
+
+    @Override
+    public String toString() {
+        return nodeName + " (Free: " + getFreeRamMb() + " MB RAM, " + getFreeCpuCores() + " Cores)";
     }
 }
